@@ -4,6 +4,7 @@
 
 std::vector<std::string> working_commands = {
   "",
+  "pwd",
   "exit",
   "clear",
   "help"
@@ -31,6 +32,8 @@ int main() {
           std::cout << command << "\n";
         }
         std::cout << "\n";
+      } else if (USER_INPUT == "pwd") { // minto's own file system
+        std::cout << "/Users/root \n \n";
       }
 
     }
