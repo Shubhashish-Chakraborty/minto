@@ -1,12 +1,19 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#if defined(_WIN32)
+    #include <direct.h>
+    #define getcwd _getcwd
+#else
+    #include <unistd.h>   // POSIX header for getcwd
+#endif
 
 std::vector<std::string> working_commands = {
   "",
   "pwd",
   "exit",
   "clear",
+  "cls",
   "help"
 };
 
@@ -21,7 +28,7 @@ int main() {
       std::cout << "errr: command not found: " << USER_INPUT << "\n";
       std::cout << "\n";
     } else { // Working Commands!
-      if (USER_INPUT == "clear") {
+      if (USER_INPUT == "clear" || USER_INPUT == "cls") {
         std::cout << "\033[2J\033[1;1H";
       } else if (USER_INPUT == "exit") {
         std::cout << "bye \n";
@@ -32,10 +39,12 @@ int main() {
           std::cout << command << "\n";
         }
         std::cout << "\n";
-      } else if (USER_INPUT == "pwd") { // minto's own file system
-        std::cout << "/Users/root \n \n";
+      } else if (USER_INPUT == "pwd") { // actual current os file system
+        char buffer[1024];
+        if (getcwd(buffer, sizeof(buffer)) != nullptr) {
+          std::cout << buffer << '\n';
+        }
       }
-
     }
   }
   return 0;
