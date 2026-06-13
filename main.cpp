@@ -5,7 +5,8 @@
 std::vector<std::string> working_commands = {
   "",
   "exit",
-  "clear"
+  "clear",
+  "help"
 };
 
 int main() {
@@ -24,7 +25,14 @@ int main() {
       } else if (USER_INPUT == "exit") {
         std::cout << "bye \n";
         break;
+      } else if (USER_INPUT == "help") {
+        std::cout << "Available Commands:";
+        for (std::string command: working_commands) {
+          std::cout << command << "\n";
+        }
+        std::cout << "\n";
       }
+
     }
   }
   return 0;
