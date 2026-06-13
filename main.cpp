@@ -1,15 +1,30 @@
 #include <iostream>
 #include <string>
+#include <vector>
+
+std::vector<std::string> working_commands = {
+  "",
+  "exit",
+  "clear"
+};
 
 int main() {
   std::string USER_INPUT;
   while (true) {
     std::cout << "minto >> ";
     std::getline(std::cin, USER_INPUT);
-    if (USER_INPUT == "exit") {
-      break;
-    } else if (USER_INPUT == "clear") {
-      std::cout << "\033[2J\033[1;1H"; 
+
+    // if the command is not in the working_command vector
+    if (std::find(working_commands.begin(), working_commands.end(), USER_INPUT) == working_commands.end()) {
+      std::cout << "errr: command not found: " << USER_INPUT << "\n";
+      std::cout << "\n";
+    } else { // Working Commands!
+      if (USER_INPUT == "clear") {
+        std::cout << "\033[2J\033[1;1H";
+      } else if (USER_INPUT == "exit") {
+        std::cout << "bye \n";
+        break;
+      }
     }
   }
   return 0;
